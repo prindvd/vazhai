@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Checkout - Vazhai Kadai</title>
+    <style>
+        body { font-family: Arial; background: #f5fff5; margin: 0; padding: 0; }
+        .container {
+            max-width: 450px;
+            margin: 30px auto;
+            background: #fff;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+        }
+        h2 { text-align: center; color: #2e7d32; margin-bottom: 10px; }
+
+        label { display: block; margin-top: 12px; font-weight: bold; }
+        input, select {
+            width: 100%; padding: 10px; margin-top: 4px;
+            border-radius: 8px; border: 1px solid #ccc;
+        }
+
+        .summary-box {
+            background: #f1fff1;
+            padding: 12px; border-radius: 10px;
+            margin-top: 20px; border: 1px solid #d7f0d7;
+        }
+
+        button {
+            width: 100%;
+            background: #2e7d32;
+            color: white;
+            padding: 12px;
+            font-size: 18px;
+            border-radius: 8px;
+            border: none;
+            margin-top: 20px;
+            cursor: pointer;
+        }
+
+        button:hover { background: #1b5e20; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Checkout</h2>
+
+    <div id="orderSummary" class="summary-box"></div>
+
+    <h3 style="color:#2e7d32;">Customer Details</h3>
+
+    <form id="checkoutForm">
+        <label>Full Name</label>
+        <input type="text" id="name" required>
+
+        <label>Phone Number</label>
+        <input type="text" id="phone" required>
+
+        <label>Address</label>
+        <input type="text" id="address" required>
+
+        <label>Payment Method</label>
+        <select id="payment">
+            <option value="Cash on Delivery">Cash on Delivery</option>
+            <option value="UPI">UPI</option>
+            <option value="Card">Card</option>
+        </select>
+
+        <button type="submit">Place Order</button>
+    </form>
+</div>
+
+<script>
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+// Show summary
+function loadSummary() {
+    let box = document.getElementById("orderSummary");
+    let html = "<h3>Order Summary</h3>";
+    let total = 0;
+
+    cart.forEach(item => {
+        html += `
+            <p>${item.name} × ${item.qty} — ₹${item.price * item.qty}</p>
+        `;
+        total += item.price * item.qty;
+    });
+
+    html += `<hr><h3>Total: ₹${total}</h3>`;
+    box.innerHTML = html;
+}
+
+// Submit order
+document.getElementById("checkoutForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    if(cart.length === 0) {
+        alert("Cart is empty!");
+        return;
+    }
+
+    const order = {
+        name: document.getElementById("name").value,
+        phone: document.getElementById("phone").value,
+        address: document.getElementById("address").value,
+        payment: document.getElementById("payment").value,
+        items: cart,
+        date: new Date().toLocaleString()
+    };
+
+    localStorage.setItem("lastOrder", JSON.stringify(order));
+    localStorage.removeItem("cart");
+
+    window.location.href = "order-success.html";
+});
+
+loadSummary();
+</script>
+
+</body>
+</html>

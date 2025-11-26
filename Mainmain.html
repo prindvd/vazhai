@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Vazhai Kadai - Online Shop</title>
+  <style>
+    :root{--green:#2e7d32;--muted:#f5f5f5}
+    *{box-sizing:border-box}
+    body{
+      font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial; 
+      margin:0;background:var(--muted);color:#222
+    }
+    header{
+      background:linear-gradient(90deg,var(--green),#1b5e20);
+      color:#fff;
+      padding:18px 20px;
+      display:flex;
+      align-items:center;
+      gap:12px
+    }
+    header h1{
+      font-size:20px;
+      margin:0
+    }
+    nav{
+      margin-left:auto
+    }
+    nav a{
+      color:#fff;
+      text-decoration:none;
+      margin-left:14px;
+      font-weight:600;
+      transition: background-color 0.3s;
+    }
+
+    .container{
+      max-width:1100px;
+      margin:24px auto;
+      padding:0 16px
+    }
+    .hero{
+      background:white;
+      border-radius:12px;
+      padding:18px;
+      display:flex;
+      gap:18px;
+      align-items:center
+    }
+    .hero img{
+      width:180px;
+      height:120px;
+      object-fit:cover;
+      border-radius:8px
+    }
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+      gap:18px;
+      margin-top:18px
+    }
+
+    .card{
+      background:#fff;
+      border-radius:10px;
+      padding:12px;
+      box-shadow:0 6px 18px rgba(0,0,0,0.06);
+      display:flex;
+      flex-direction:column;
+      align-items:center
+    }
+    .card img{
+      width:100%;
+      height:140px;
+      object-fit:cover;
+      border-radius:8px
+    }
+    .card h3{
+      margin:10px 0 6px;
+      font-size:16px
+    }
+    .meta{
+      color:#444;
+      font-size:14px;
+      margin-bottom:10px
+    }
+    .actions{
+      display:flex;
+      gap:8px
+    }
+    button{
+      background:var(--green);
+      color:#fff;padding:8px 12px;
+      border:none;
+      border-radius:8px;
+      cursor:pointer
+    }
+    .btn-secondary{
+      background:#eee;
+      color:#222
+    }
+
+    /* Cart drawer */
+    .cart-drawer{
+      position:fixed;
+      right:18px;
+      bottom:18px
+
+    }
+    .cart-btn{
+      background:var(--green);
+      color:#fff;
+      padding:12px 14px;
+      border-radius:999px;
+      border:none;
+      box-shadow:0 6px 18px rgba(0,0,0,0.12);
+      cursor:pointer
+    }
+    .drawer{
+      position:fixed;
+      right:18px;
+      bottom:72px;
+      width:360px;
+      max-width:calc(100% - 36px);
+      background:#fff;
+      border-radius:10px;
+      box-shadow:0 12px 30px rgba(0,0,0,0.14);
+      overflow:hidden;
+      display:none;
+      flex-direction:column
+    }
+    .drawer.show{
+      display:flex
+    }
+    .drawer header{
+      padding:12px 16px;
+      border-bottom:1px solid #eee;
+      font-weight:700
+    }
+    .drawer .items{
+      padding:12px 16px;
+      flex:1;
+      overflow:auto
+    }
+    .drawer .footer{
+      padding:12px 16px;
+      border-top:1px solid #eee
+    }
+    .checkout{
+      background:#fff;
+      border-radius:10px;
+      padding:16px;
+      margin-top:18px
+    }
+    label{
+      display:block;
+      font-size:13px;
+      margin:8px 0 4px
+    }
+    input,select{
+      width:100%;
+      padding:8px;
+      border-radius:6px;
+      border:1px solid #ddd
+    }
+
+    footer{
+      margin:28px 0;
+      text-align:center;
+      color:#666
+    }
+
+    @media (max-width:520px){header h1{font-size:16px}}
+    .container{
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 70px;
+      padding: 40px;
+    }
+    .product-card{
+      background-color: white;
+      padding: 40px;
+      border-radius: 15px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+    .product-card img{
+      width: 100px;
+      height: 100px;
+    }
+    .hi h1{
+        font-size: 30px;
+        text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <img src=https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQBR8ivk5UWRnU14ar5Pe_w1QKOqgq9QrOjAQ&s alt="logo" style="width:44px;height:44px;border-radius:6px;object-fit:cover">
+    <h1>Vazhai Kadai</h1>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#products">Products</a>
+      <a href="#contact">Contact</a>
+      <a href="#about">About</a>
+      <a href="file:///C:/Users/pravi/OneDrive/Documents/project%20SMD/login%20vazhai%20ilai.html">Log-out</a>
+    </nav>
+  </header>
+
+  <main class="container1">
+    <section class="hero" id="home">
+      <img src=https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTEPyw5dEfExUw7Mn5oQ8_-8JOuHzs6I4K0qg&s alt="banana tree">
+      <div>
+        <h2 style="margin:0 0 6px">Fresh Vazhai Ilai & Banana Plants</h2>
+        <p style="margin:0;color:#555">Traditional banana leaves for serving food and potted banana plants for your home or farm. Fast local delivery.</p>
+      </div>
+    </section>
+    <section class="hi" id="products">
+      <h1>Vaga vaga Welcome to Vazhai Kadai!</h1>
+      <h2 style="margin:18px 0 8px"style="margin-left: 20px;">Our products</h2>
+      <div class="grid" id="productGrid">
+        <!-- Products will be injected by JS -->
+      </div>
+      <div class="container">
+
+        <!-- Product 1 -->
+        <div class="product-card">
+            <img src="C:\Users\pravi\Downloads\Nov 16, 2025, 12_15_00 AM.png">
+            <h2>Vazhai Ilai (Banana Leaf)</h2>
+            <p class="price">₹20 / Leaf</p>
+            <button onclick="addToCart('Vazhai Ilai', 20, 'img-link')">Add to Cart</button>
+
+        </div>
+        <div class="product-card">
+          <img src=https://www.shutterstock.com/shutterstock/photos/2583404569/display_1500/stock-photo-chopped-pseudostem-or-main-trunk-of-banana-tree-the-fibers-from-the-banana-stem-can-be-used-to-2583404569.jpg>
+          <h2>Vazhai mattai</h2>
+          <p class="price">₹30/Mattai</p>
+          <button onclick="addToCart('Vazhai Matta',30,'image')">Add to cart</button>
+        </div>
+
+        <!-- Product 2 -->
+        <div class="product-card">
+            <img src=https://www.shutterstock.com/shutterstock/photos/2626340095/display_1500/stock-photo-banana-plant-is-a-large-tropical-flowering-herb-known-for-its-edible-fruit-the-banana-it-s-a-2626340095.jpg>
+            <h2>Banana Tree</h2>
+            <p class="price">₹450 / Plant</p>
+            <button onclick="addToCart('Banana Tree', 450, 'img-link')">Add to Cart</button>
+
+        </div>
+
+        <!-- Product 3 -->
+        <div class="product-card">
+            <img src=https://www.shutterstock.com/shutterstock/photos/1761876053/display_1500/stock-photo-banana-blossom-isolated-on-white-background-1761876053.jpg>
+            <h2>Vazhai Poo (Banana Flower)</h2>
+            <p class="price">₹60 / Piece</p>
+        <button onclick="addToCart('Vazhai poo', 60, 'img-link')">Add to Cart</button>
+
+        </div>
+
+        <!-- Product 4 -->
+        <div class="product-card">
+            <img src=https://www.shutterstock.com/image-photo/banana-stem-cooking-on-white-600nw-2283024169.jpg>
+            <h2>Vazhai Thandu (Banana Stem)</h2>
+            <p class="price">₹40 / Piece</p>
+            <button onclick="addToCart('Vazhai thandu', 40, 'img-link')">Add to Cart</button>
+
+        </div>
+
+        <!-- Product 5 -->
+        <div class="product-card">
+            <img src=https://www.shutterstock.com/shutterstock/photos/2563622911/display_1500/stock-photo-fresh-bananas-in-a-male-hand-ripe-bananas-hanging-against-white-wall-background-2563622911.jpg>
+            <h2>Banana Fruit</h2>
+            <p class="price">₹50 / Dozen</p>
+            <button onclick="addToCart('Banana Fruit', 50, 'img-link')">Add to Cart</button>
+
+        </div>
+
+        <!-- Product 6 -->
+        <div class="product-card">
+            <img src=https://png.pngtree.com/png-vector/20240816/ourmid/pngtree-lush-green-banana-leaves-in-transparent-background-png-image_13503878.png>
+            <h2>Vazhai Ilai Bundle (10 Leaves)</h2>
+            <p class="price">₹150 / Bundle</p>
+            <button onclick="addToCart('Vazhai Ilai Bundle', 150, 'img-link')">Add to Cart</button>
+
+        </div>
+
+    </div>
+    </section>
+
+
+
+    <footer id="contact">Contact: +91 9360365407 · Address: Manapparai,Trichy-621307</footer>
+  </main>
+
+  <div class="cart-drawer">
+    <button class="cart-btn" id="openCart">Cart (<span id="cartCount">0</span>)</button>
+    <div class="drawer" id="cartDrawer">
+      <header>Cart</header>
+      <div class="items" id="cartItems"></div>
+      <div class="footer">
+        <div style="display:flex;justify-content:space-between;margin-bottom:8px"><strong>Total</strong><strong id="cartTotal">₹0</strong></div>
+        <div style="display:flex;gap:8px"><a href="file:///C:/xampp/htdocs/demofile/checkout.html"><button>checkout</button></a><button class="btn-secondary" id="clearCart">Clear</button></div>
+      </div>
+    </div>
+  </div>
+
+
+<script>   
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+function addToCart(name, price, image) {
+    const item = cart.find(p => p.name === name);
+
+    if (item) {
+        item.qty++;
+    } else {
+        cart.push({ name, price, image, qty: 1 });
+    }
+    saveCart();
+    loadCart();
+    console.log("Add a cart!")
+}
+
+function saveCart() {
+    localStorage.setItem("cart", JSON.stringify(cart));
+}
+
+
+function loadCart() {
+    cart = JSON.parse(localStorage.getItem("cart")) || [];
+    updateCartUI();
+}
+
+function updateCartUI() {
+    let cartItemsDiv = document.getElementById("cartItems");
+    let cartTotal = document.getElementById("cartTotal");
+    let cartCount = document.getElementById("cartCount");
+
+    cartItemsDiv.innerHTML = "";
+    let total = 0;
+    let count = 0;
+
+    cart.forEach((item, index) => {
+        total += item.price * item.qty;
+        count += item.qty;
+
+        cartItemsDiv.innerHTML += `
+            <div style="display:flex;justify-content:space-between;margin-bottom:10px;border-bottom:1px solid #ddd;padding-bottom:6px">
+                <div>
+                    <strong>${item.name}</strong><br>
+                    ₹${item.price} × ${item.qty}
+                </div>
+
+                <div>
+                    <button onclick="changeQty(${index}, -1)" style="padding:4px 10px">-</button>
+                    <button onclick="changeQty(${index}, 1)" style="padding:4px 10px">+</button>
+                    <button onclick="removeItem(${index})" style="padding:4px 10px;background:red;color:white">x</button>
+                </div>
+            </div>
+        `;
+    });
+
+    cartTotal.innerText = "₹" + total;
+    cartCount.innerText = count;
+}
+
+// Change quantity
+function changeQty(index, amount) {
+    cart[index].qty += amount;
+
+    if (cart[index].qty <= 0) {
+        cart.splice(index, 1);
+    }
+
+    saveCart();
+    updateCartUI();
+}
+
+// Remove item
+function removeItem(index) {
+    cart.splice(index, 1);
+    saveCart();
+    updateCartUI();
+}
+
+// Clear Cart
+document.getElementById("clearCart").addEventListener("click", () => {
+    cart = [];
+    saveCart();
+    updateCartUI();
+});
+
+// Open / Close Cart Drawer
+document.getElementById("openCart").addEventListener("click", () => {
+    document.getElementById("cartDrawer").classList.toggle("show");
+});
+
+// Load cart at startup
+loadCart();
+</script>
+</body>
+</html>
